@@ -1,0 +1,67 @@
+========================================================
+  QuizMaster — How to Run
+========================================================
+
+FILES IN THIS FOLDER:
+  Main.java           — Entry point (run this)
+  LoginGUI.java       — Login screen
+  RegisterGUI.java    — Register screen
+  MenuGUI.java        — Dashboard (subject + time selection)
+  QuizGUI.java        — Quiz screen with timer
+  ResultGUI.java      — Score and answer review
+  HistoryGUI.java     — Past results table
+  UITheme.java        — Design system (colors, fonts, components)
+  Question.java       — Question model class
+  QuizManager.java    — Quiz flow logic
+  TimerManager.java   — Countdown timer
+  DatabaseManager.java— SQLite database operations
+  SetupDB.java        — One-time database setup with 90 questions
+
+REQUIREMENTS:
+  - Java 17 or higher
+  - sqlite-jdbc-3.51.3.0.jar  (must be in the same folder)
+
+========================================================
+STEP 1 — Setup the database (run ONCE only)
+========================================================
+
+  Windows:
+    javac -cp ".;sqlite-jdbc-3.51.3.0.jar" SetupDB.java
+    java  -cp ".;sqlite-jdbc-3.51.3.0.jar" SetupDB
+
+  Mac / Linux:
+    javac -cp ".:sqlite-jdbc-3.51.3.0.jar" SetupDB.java
+    java  -cp ".:sqlite-jdbc-3.51.3.0.jar" SetupDB
+
+  Expected output:
+    Database setup complete! All tables created.
+    Questions added: DSA(15) OOP(15) DBMS(15) CN(15) OS(15) Math(15) = 90 total.
+
+========================================================
+STEP 2 — Compile all Java files
+========================================================
+
+  Windows:
+    javac -cp ".;sqlite-jdbc-3.51.3.0.jar" *.java
+
+  Mac / Linux:
+    javac -cp ".:sqlite-jdbc-3.51.3.0.jar" *.java
+
+========================================================
+STEP 3 — Run the application
+========================================================
+
+  Windows:
+    java -cp ".;sqlite-jdbc-3.51.3.0.jar" Main
+
+  Mac / Linux:
+    java -cp ".:sqlite-jdbc-3.51.3.0.jar" Main
+
+========================================================
+SUBJECTS AVAILABLE:
+  DSA, OOP, DBMS, CN, OS, Math
+  (15 questions each = 90 total)
+
+DURATIONS:
+  5, 10, 15, 20, or 30 minutes
+========================================================
